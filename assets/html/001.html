@@ -2,11 +2,15 @@
 <template for="article">
   <h1>Out-of-order HTML streaming</h1>
   <section>
-    <p>This page has no JavaScript. The browser placed every part into a named spot.</p>
-    <ul>
-      <li>The layout came from the AutoCSS CDN.</li>
-      <li>This text came from this site.</li>
-    </ul>
+    <p>This page has no JavaScript. Its HTML came from three independent files, and the browser placed each part into a named spot.</p>
+    <ol>
+      <li><p><code>index.html</code> (this site) holds only the head, one named spot, <code>&lt;?start name="shell"&gt;&lt;?end&gt;</code>, and <code>&lt;template for="shell" src="…/cdn/assets/html/shell.html"&gt;</code>.</p></li>
+      <li><p>The browser fetched <code>shell.html</code> from the AutoCSS CDN and put it in the <code>shell</code> spot: the shared outer layout (banners, header, nav, main, aside, footer), each region holding its own named spot.</p></li>
+      <li><p>The shell's last line, <code>&lt;template for="content" src="assets/html/001.html"&gt;</code>, fetched this site's content file. The relative path resolved against this site's address, not the CDN's.</p></li>
+      <li><p><code>001.html</code> holds three patches: <code>&lt;template for="logo"&gt;</code>, <code>&lt;template for="article"&gt;</code> and <code>&lt;template for="legal"&gt;</code>. Each filled the spot with the same name.</p></li>
+      <li><p>Spots with no matching patch (banners, user, nav, aside, version) keep their empty markers, and CSS (<code>:empty</code>) hides them.</p></li>
+    </ol>
+    <p>Fetching a file with <code>&lt;template for src&gt;</code> is experimental: Chrome needs Experimental Web Platform features turned on.</p>
     <p>
       Read more:
       <a href="https://itnext.io/how-out-of-order-streaming-html-will-revolutionize-the-web-4978800b44af">How Out-Of-Order Streaming HTML Will Revolutionize The Web</a>
