@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="author" content="D7460N" />
+    <meta name="description" content="Out-of-order HTML streaming demo: the AutoCSS shell and this site's content, placed by the browser with no JavaScript." />
+    <meta name="robots" content="index, archive" />
+    <meta name="color-scheme" content="dark light" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://autocss-com.github.io/cdn/assets/images/brand/logo.svg"
+    />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/reset.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/layout.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/media.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/carousel.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/scrolling.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/fonts.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/typography.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/inputs.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/a11y.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/transitions.css" />
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/corners.css" /> -->
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-scheme.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-theme-66ccff.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/notifications.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/disclosure.css" />
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/support.css" />
+    <!-- Overrides: add project files AFTER the AutoCSS files above. Last link wins. -->
+    <link rel="stylesheet" href="assets/css/_local.css" />
+    <title>Out-of-order HTML streaming demo</title>
+  </head>
+  <body>
+    <!-- The AutoCSS shell (shared outer layout) streams from the CDN into this range.
+         The shell then pulls this site's content from assets/html/001.html. -->
+    <?start name="shell"><?end>
+    <template for="shell" src="https://autocss-com.github.io/cdn/assets/html/shell.html"></template>
+    <p>
+      Loading the page layout. If this message stays, this browser does not yet support
+      HTML fragment includes (&lt;template for src&gt;). In Chrome, enable
+      chrome://flags/#enable-experimental-web-platform-features and relaunch.
+      <a href="https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md">About fragment includes</a>
+    </p>
+  </body>
+</html>
