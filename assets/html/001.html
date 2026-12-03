@@ -1,8 +1,8 @@
-<template for="logo">AutoCSS</template>
-<template for="article">
+<template for="logo"><?start name="logo">AutoCSS<?end></template>
+<template for="article"><?start name="article">
   <h1>Out-of-order HTML streaming</h1>
   <section>
-    <p>This page has no JavaScript. Its HTML came from two files, and the browser placed each part of the second file into a named spot in the first.</p>
+    <p>This page loaded without JavaScript. Its HTML came from two files, and the browser placed each part of the second file into a named spot in the first. The nav's few lines of JavaScript only fetch the next file; the browser places its content the same way.</p>
     <ol>
       <li><p><code>index.html</code> holds the head and the AutoCSS shell: the HTML that rarely changes (banners, header, nav, main, aside, footer). Each region holds an empty named spot, such as <code>&lt;?start name="article"&gt;&lt;?end&gt;</code>.</p></li>
       <li><p>The shell's last line, <code>&lt;template for="content" src="assets/html/001.html"&gt;</code>, fetched this content file.</p></li>
@@ -17,9 +17,9 @@
       <a href="https://github.com/WICG/declarative-partial-updates">WICG Declarative Partial Updates proposal</a>.
     </p>
   </section>
-</template>
-<template for="legal">
+<?end></template>
+<template for="legal"><?start name="legal">
   <a href="https://github.com/Autocss-com/stream/blob/main/LICENSE">MIT License</a>
   <a href="https://github.com/Autocss-com/stream/blob/main/SECURITY.md">Security policy</a>
   <a href="https://github.com/Autocss-com/stream/blob/main/ACCESSIBILITY.md">Accessibility</a>
-</template>
+<?end></template>

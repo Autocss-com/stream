@@ -40,7 +40,13 @@
         <app-logo><?start name="logo"><?end></app-logo>
         <app-user><?start name="user"><?end></app-user>
       </header>
-      <nav><?start name="nav"><?end></nav>
+      <nav><?start name="nav"><?end>
+        <label>001<input type="radio" name="nav" /></label>
+        <label>002<input type="radio" name="nav" /></label>
+        <label>003<input type="radio" name="nav" /></label>
+        <label>004<input type="radio" name="nav" /></label>
+        <label>005<input type="radio" name="nav" /></label>
+      </nav>
       <main>
         <article tabindex="0">
           <?start name="article">
@@ -63,5 +69,15 @@
       <?marker name="content">
       <template for="content" src="assets/html/001.html"></template>
     </app-container>
+    <script>
+      document.oninput = async () => {
+        const labels = [...document.querySelectorAll("nav label")];
+        const position = labels.indexOf(document.querySelector("nav label:has(:checked)")) + 1;
+        const response = await fetch(`assets/html/${String(position).padStart(3, "0")}.html`);
+        await response.body
+          .pipeThrough(new TextDecoderStream())
+          .pipeTo(document.body.streamAppendHTMLUnsafe());
+      };
+    </script>
   </body>
 </html>
