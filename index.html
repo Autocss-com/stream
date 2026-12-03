@@ -65,19 +65,20 @@
         <app-version><?start name="version"><?end></app-version>
       </footer>
       <app-banner><?start name="banner-bottom"><?end></app-banner>
-      <!-- This site's content streams in from assets/html/001.html. -->
-      <?marker name="content">
-      <template for="content" src="assets/html/001.html"></template>
     </app-container>
     <script>
       document.oninput = async () => {
         const labels = [...document.querySelectorAll("nav label")];
         const position = labels.indexOf(document.querySelector("nav label:has(:checked)")) + 1;
+        localStorage.setItem("nav", position);
         const response = await fetch(`assets/html/${String(position).padStart(3, "0")}.html`);
         await response.body
           .pipeThrough(new TextDecoderStream())
           .pipeTo(document.body.streamAppendHTMLUnsafe());
       };
+      const radio = document.querySelector(`nav label:nth-of-type(${localStorage.getItem("nav") || 1}) input`);
+      radio.checked = true;
+      radio.dispatchEvent(new Event("input", { bubbles: true }));
     </script>
   </body>
 </html>
