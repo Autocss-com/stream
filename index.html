@@ -67,17 +67,26 @@
       <app-banner><?start name="banner-bottom"><?end></app-banner>
     </app-container>
     <script>
+      // Runs every time a nav label is selected (by a click, a key, or the load step below).
       document.oninput = async () => {
+        // Position (1, 2, 3…) of the checked label among all nav labels, in page order.
         const labels = [...document.querySelectorAll("nav label")];
         const position = labels.indexOf(document.querySelector("nav label:has(:checked)")) + 1;
+        // Save the selection so the next page load can restore it.
         localStorage.setItem("nav", position);
+        // Request the HTML patch file named for that position: 1 → assets/html/001.html.
         const response = await fetch(`assets/html/${String(position).padStart(3, "0")}.html`);
+        // Stream the file into <body>. The browser moves each <template for="…"> in it
+        // into the matching <?start name="…"> spot, replacing what was there.
         await response.body
           .pipeThrough(new TextDecoderStream())
           .pipeTo(document.body.streamAppendHTMLUnsafe());
       };
+      // On page load: find the saved label (or the first label when nothing is saved)…
       const radio = document.querySelector(`nav label:nth-of-type(${localStorage.getItem("nav") || 1}) input`);
+      // …check it…
       radio.checked = true;
+      // …and fire its input event, so oninput above loads its HTML patch file.
       radio.dispatchEvent(new Event("input", { bubbles: true }));
     </script>
   </body>
