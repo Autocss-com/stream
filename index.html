@@ -51,10 +51,12 @@
         <article tabindex="0">
           <?start name="article">
           <p>
-            Loading this page's content. If this message stays, this browser does not yet support
-            HTML fragment includes (&lt;template for src&gt;). In Chrome, enable
+            Loading this page's content. If this message stays, this browser can't run the demo yet.
+            The demo needs HTML streaming (<code>streamAppendHTMLUnsafe()</code>) and HTML patching
+            (<code>&lt;template for&gt;</code>): Chrome or Edge 157 or later. In Chrome 148 to 156, enable
             chrome://flags/#enable-experimental-web-platform-features and relaunch.
-            <a href="https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md">About fragment includes</a>
+            <a href="https://www.google.com/chrome/">Download the latest Chrome</a>
+            <a href="https://developer.chrome.com/blog/declarative-partial-updates">About HTML streaming and patching</a>
           </p>
           <?end>
         </article>
@@ -82,8 +84,9 @@
           .pipeThrough(new TextDecoderStream())
           .pipeTo(document.body.streamAppendHTMLUnsafe());
       };
-      // On page load: find the saved label (or the first label when nothing is saved)…
-      const radio = document.querySelector(`nav label:nth-of-type(${localStorage.getItem("nav") || 1}) input`);
+      // On page load: find the saved label. Nothing saved, or a saved value that matches
+      // no label (another site on this origin can save "nav" too) → the first label…
+      const radio = document.querySelector(`nav label:nth-of-type(${parseInt(localStorage.getItem("nav")) || 1}) input`) ?? document.querySelector("nav input");
       // …check it…
       radio.checked = true;
       // …and fire its input event, so oninput above loads its HTML patch file.
