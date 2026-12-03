@@ -13,8 +13,4 @@
    Never edit the shared cdn files for one project; override here instead.
 */
 @layer local {
-  /* Hide the loading / not-supported message once the shell has arrived. */
-  body:has(app-container) > p {
-    display: none;
-  }
 }

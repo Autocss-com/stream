@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="D7460N" />
-    <meta name="description" content="Out-of-order HTML streaming demo: the AutoCSS shell and this site's content, placed by the browser with no JavaScript." />
+    <meta name="description" content="Out-of-order HTML streaming demo: this site's content, placed into the AutoCSS shell by the browser with no JavaScript." />
     <meta name="robots" content="index, archive" />
     <meta name="color-scheme" content="dark light" />
     <link
@@ -34,15 +34,34 @@
     <title>Out-of-order HTML streaming demo</title>
   </head>
   <body>
-    <!-- The AutoCSS shell (shared outer layout) streams from the CDN into this range.
-         The shell then pulls this site's content from assets/html/001.html. -->
-    <?start name="shell"><?end>
-    <template for="shell" src="https://autocss-com.github.io/cdn/assets/html/shell.html"></template>
-    <p>
-      Loading the page layout. If this message stays, this browser does not yet support
-      HTML fragment includes (&lt;template for src&gt;). In Chrome, enable
-      chrome://flags/#enable-experimental-web-platform-features and relaunch.
-      <a href="https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md">About fragment includes</a>
-    </p>
+    <app-container>
+      <app-banner><?start name="banner-top"><?end></app-banner>
+      <header>
+        <app-logo><?start name="logo"><?end></app-logo>
+        <app-user><?start name="user"><?end></app-user>
+      </header>
+      <nav><?start name="nav"><?end></nav>
+      <main>
+        <article tabindex="0">
+          <?start name="article">
+          <p>
+            Loading this page's content. If this message stays, this browser does not yet support
+            HTML fragment includes (&lt;template for src&gt;). In Chrome, enable
+            chrome://flags/#enable-experimental-web-platform-features and relaunch.
+            <a href="https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md">About fragment includes</a>
+          </p>
+          <?end>
+        </article>
+      </main>
+      <aside><?start name="aside"><?end></aside>
+      <footer>
+        <app-legal><?start name="legal"><?end></app-legal>
+        <app-version><?start name="version"><?end></app-version>
+      </footer>
+      <app-banner><?start name="banner-bottom"><?end></app-banner>
+      <!-- This site's content streams in from assets/html/001.html. -->
+      <?marker name="content">
+      <template for="content" src="assets/html/001.html"></template>
+    </app-container>
   </body>
 </html>
