@@ -15,20 +15,20 @@
     />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/reset.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/layout.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/media.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/carousel.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/scrolling.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/fonts.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/typography.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/inputs.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/a11y.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/transitions.css" />
-    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/corners.css" /> -->
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-scheme.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-theme-66ccff.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/notifications.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/disclosure.css" />
-    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/support.css" />
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-theme-66ccff.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/media.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/carousel.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/inputs.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/a11y.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/corners.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/notifications.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/disclosure.css" /> -->
+    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/support.css" /> -->
     <!-- Overrides: add project files AFTER the AutoCSS files above. Last link wins. -->
     <link rel="stylesheet" href="assets/css/_local.css" />
     <title>Out-of-order HTML streaming demo</title>
@@ -40,13 +40,7 @@
         <app-logo><?start name="logo"><?end></app-logo>
         <app-user><?start name="user"><?end></app-user>
       </header>
-      <nav><?start name="nav"><?end>
-        <label>001<input type="radio" name="nav" /></label>
-        <label>002<input type="radio" name="nav" /></label>
-        <label>003<input type="radio" name="nav" /></label>
-        <label>004<input type="radio" name="nav" /></label>
-        <label>005<input type="radio" name="nav" /></label>
-      </nav>
+      <nav><?start name="nav"><?end></nav>
       <main>
         <article tabindex="0">
           <?start name="article">
@@ -76,6 +70,7 @@
         const position = labels.indexOf(document.querySelector("nav label:has(:checked)")) + 1;
         // Save the selection so the next page load can restore it.
         localStorage.setItem("nav", position);
+        console.log(new Date().toLocaleTimeString(), "nav position saved:", position);
         // Request the HTML patch file named for that position: 1 → assets/html/001.html.
         const response = await fetch(`assets/html/${String(position).padStart(3, "0")}.html`);
         // Stream the file into <body>. The browser moves each <template for="…"> in it
@@ -87,7 +82,8 @@
       // On page load: stream the shared patch file (logo, footer links) once.
       fetch("assets/html/000.html").then((response) =>
         response.body.pipeThrough(new TextDecoderStream()).pipeTo(document.body.streamAppendHTMLUnsafe())
-      );
+      ).then(() => {
+      console.log(new Date().toLocaleTimeString(), "nav position retrieved:", localStorage.getItem("nav"));
       // Find the saved label. Nothing saved, or a saved value that matches
       // no label (another site on this origin can save "nav" too) → the first label…
       const radio = document.querySelector(`nav label:nth-of-type(${parseInt(localStorage.getItem("nav")) || 1}) input`) ?? document.querySelector("nav input");
@@ -95,6 +91,7 @@
       radio.checked = true;
       // …and fire its input event, so oninput above loads its HTML patch file.
       radio.dispatchEvent(new Event("input", { bubbles: true }));
+      });
     </script>
   </body>
 </html>
