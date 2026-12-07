@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/typography.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/transitions.css" />
     <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-scheme.css" />
-    <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-theme-66ccff.css" /> -->
+    <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/color-theme-66ccff.css" />
     <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/media.css" /> -->
     <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/carousel.css" /> -->
     <!-- <link rel="stylesheet" href="https://autocss-com.github.io/cdn/assets/css/inputs.css" /> -->
@@ -55,7 +55,7 @@
           <?end>
         </article>
       </main>
-      <aside><?start name="aside"><?end></aside>
+      <aside><section><?start name="aside"><?end></section></aside>
       <footer>
         <app-legal><?start name="legal"><?end></app-legal>
         <app-version><?start name="version"><?end></app-version>
@@ -63,16 +63,21 @@
       <app-banner><?start name="banner-bottom"><?end></app-banner>
     </app-container>
     <script>
-      // Runs every time a nav label is selected (by a click, a key, or the load step below).
-      document.oninput = async () => {
+      // Runs every time a nav label, or a list label in main, is selected (by a click, a key, or the load step below).
+      document.oninput = async ({ target }) => {
         // Position (1, 2, 3…) of the checked label among all nav labels, in page order.
         const labels = [...document.querySelectorAll("nav label")];
         const position = labels.indexOf(document.querySelector("nav label:has(:checked)")) + 1;
         // Save the selection so the next page load can restore it.
         localStorage.setItem("nav", position);
         console.log(new Date().toLocaleTimeString(), "nav position saved:", position);
-        // Request the HTML patch file named for that position: 1 → assets/html/001.html.
-        const response = await fetch(`assets/html/${String(position).padStart(3, "0")}.html`);
+        // Position of the selected label in main's list; 0 when a nav label was selected.
+        const item = [...document.querySelectorAll("main label")].indexOf(target.closest("main label")) + 1;
+        // Request the HTML patch file at that path: tab 1 → assets/html/001.html; tab 1, item 2 → assets/html/001/002.html.
+        const path = [position, item].filter(Boolean).map((n) => String(n).padStart(3, "0")).join("/");
+        const response = await fetch(`assets/html/${path}.html`);
+        // fetch() does not reject on a 404: stop here, so an error page is never streamed into the page.
+        if (!response.ok) return console.error("Fetch failed:", response.status, response.statusText, response.url);
         // Stream the file into <body>. The browser moves each <template for="…"> in it
         // into the matching <?start name="…"> spot, replacing what was there.
         await response.body

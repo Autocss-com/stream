@@ -1,6 +1,13 @@
 <template for="article"><?start name="article">
   <h1>Out-of-order HTML streaming</h1>
   <section>
+    <ul role="list">
+      <li><label>France<input type="radio" name="item" /></label></li>
+      <li><label>Japan<input type="radio" name="item" /></label></li>
+      <li><label>Brazil<input type="radio" name="item" /></label></li>
+    </ul>
+  </section>
+  <section>
     <p>This page loaded without JavaScript. Its HTML came from two files, and the browser placed each part of the second file into a named spot in the first. The nav's few lines of JavaScript only fetch the next file; the browser places its content the same way.</p>
     <ol>
       <li><p><code>index.html</code> holds the head and the AutoCSS shell: the HTML that rarely changes (banners, header, nav, main, aside, footer). Each region holds an empty named spot, such as <code>&lt;?start name="article"&gt;&lt;?end&gt;</code>.</p></li>
@@ -17,3 +24,4 @@
     </p>
   </section>
 <?end></template>
+<template for="aside"><?start name="aside"><?end></template>
